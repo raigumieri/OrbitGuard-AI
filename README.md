@@ -9,7 +9,8 @@
 🚀 **Deploy:** [https://orbitguard-ai.streamlit.app/](https://orbitguard-ai.streamlit.app/)
 
 ---
-
+<div align="center">
+  
 ## 👥 Integrantes do Grupo
 | Nome | RM |
 |---|---|
@@ -18,14 +19,12 @@
 | Guilherme Fazito Ziolli Sordili | 550539 |
 | Raí Gumieri dos Santos | 98287 |
 | Victor Camargo Maciel | 98384 |
-
-**Curso:** Engenharia de Software · 4º Ano · FIAP  
-**Disciplina:** Generative AI For Engineering (GAIE)  
-**Semestre:** Global Solution 2026
-
+  
 ---
-
+  
 ## 🌍 Contexto do Problema
+
+</div>
 <div align="justify"> 
   
 Queimadas são um dos maiores desafios ambientais do Brasil. Segundo o INPE, o país registra dezenas de milhares de focos de calor por ano, com impactos diretos sobre a biodiversidade, a qualidade do ar, a saúde pública e a economia do agronegócio.
@@ -43,9 +42,11 @@ O **OrbitGuard AI** conecta dados capturados por satélites em órbita ao redor 
 - 🌾 **ODS 2** — Fome Zero e Agricultura Sustentável
 
 ---
-
+<div align="center">
+  
 ## 🛰️ Conexão com a Indústria Espacial
 
+</div>
 <div align="justify"> 
   
 Os dados utilizados neste projeto são coletados pelo satélite **AQUA_M-T**, que orbita a Terra a aproximadamente 705 km de altitude, varrendo o território brasileiro diariamente e detectando focos de calor por meio de sensores infravermelhos.
@@ -58,9 +59,9 @@ Cada registro no dataset representa um foco detectado pelo satélite, contendo i
 
 ---
 
-## 📊 Fonte e Descrição dos Dados
-
 <div align="center"> 
+  
+## 📊 Fonte e Descrição dos Dados
 
 | Atributo | Descrição |
 |---|---|
@@ -85,7 +86,8 @@ Cada registro no dataset representa um foco detectado pelo satélite, contendo i
 **Volume:** ~136.393 registros brutos · ~132.782 após limpeza
 
 ---
-
+<div align="center"> 
+  
 ## 🔬 Metodologia
 
 ### Pipeline Completo de Machine Learning
@@ -93,6 +95,8 @@ Cada registro no dataset representa um foco detectado pelo satélite, contendo i
 ```
 Dados INPE (CSV) → Limpeza → Engenharia de Atributos → Treinamento → Validação → SHAP → Deploy
 ```
+
+</div>
 
 #### 1. Pré-processamento
 - Remoção de valores sentinela (`RiscoFogo = -999`)
@@ -109,18 +113,26 @@ Duas novas features foram criadas a partir dos dados existentes:
 #### 3. Variável Target
 O campo `RiscoFogo` (contínuo, 0 a 1) foi discretizado em 3 classes:
 
+<div align="center"> 
+  
 | Classe | Faixa |
 |---|---|
 | 🟢 Baixo | RiscoFogo ≤ 0.4 |
 | 🟡 Médio | 0.4 < RiscoFogo ≤ 0.7 |
 | 🔴 Alto | RiscoFogo > 0.7 |
 
+</div>
+
 #### 4. Features utilizadas no modelo
 `DiaSemChuva`, `Precipitacao`, `FRP`, `FRP_log`, `Latitude`, `Longitude`, `Mes`, `Hora`, `Seca_Score`, `Bioma`, `Estado`, `Estacao`
 
 ---
 
+<div align="center"> 
+
 ## 🤖 Modelos Testados
+
+</div>
 
 ### Modelo 1 — Random Forest
 ```python
@@ -148,10 +160,10 @@ XGBClassifier(
 
 ---
 
-## 📈 Resultados Obtidos
-
 <div align="center"> 
   
+## 📈 Resultados Obtidos
+
 | Métrica | Random Forest | XGBoost |
 |---|---|---|
 | Acurácia (test set) | **87.18%** | 86.01% |
@@ -163,10 +175,10 @@ XGBClassifier(
 
 **Modelo selecionado: Random Forest** — melhor desempenho geral em todas as métricas.
 
-### Análise por Classe (Random Forest)
-
 <div align="center"> 
   
+### Análise por Classe (Random Forest)
+
 | Classe | Precision | Recall | F1-Score | Support |
 |---|---|---|---|---|
 | Alto | 0.91 | 0.96 | **0.93** | 18.620 |
@@ -187,7 +199,11 @@ XGBClassifier(
 
 ---
 
+<div align="center"> 
+  
 ## 🔍 Interpretabilidade com SHAP
+
+</div>
 
 O SHAP (SHapley Additive exPlanations) foi utilizado para explicar as decisões do modelo, identificando quais variáveis mais influenciam a previsão de risco.
 
@@ -199,7 +215,11 @@ O SHAP (SHapley Additive exPlanations) foi utilizado para explicar as decisões 
 
 ---
 
+<div align="center"> 
+  
 ## 🚀 Deploy da Aplicação
+
+</div>
 
 A aplicação está disponível publicamente via Streamlit Cloud:
 
@@ -212,7 +232,11 @@ A aplicação está disponível publicamente via Streamlit Cloud:
 
 ---
 
+<div align="center"> 
+
 ## ▶️ Como Executar Localmente
+
+</div>
 
 ### Pré-requisitos
 - Python 3.9 ou superior
@@ -239,7 +263,11 @@ streamlit run app.py
 
 ---
 
+<div align="center"> 
+  
 ## 📁 Estrutura do Repositório
+
+</div>
 
 ```
 OrbitGuard-AI/
@@ -257,6 +285,8 @@ OrbitGuard-AI/
 
 ---
 
+<div align="center"> 
+  
 ## 🛠️ Stack Tecnológica
 
 | Tecnologia | Uso |
@@ -272,8 +302,10 @@ OrbitGuard-AI/
 | GitHub | Versionamento e hospedagem |
 
 ---
-
+  
 ## ⚠️ Limitações Conhecidas
+
+</div>
 
 - O modelo foi treinado com dados de 2025. Eventos climáticos atípicos de outros anos podem não ser bem representados
 - A classe **Médio** apresenta F1 mais baixo (0.38) devido ao desbalanceamento natural dos dados — é a classe minoritária com apenas ~10% dos registros
@@ -281,4 +313,8 @@ OrbitGuard-AI/
 
 ---
 
+<div align="center"> 
+  
 *OrbitGuard AI · FIAP Global Solution 2026 · Engenharia de Software · 4º Ano*
+
+</div>
